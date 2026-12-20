@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شيت حسابات المحل — إكسل جاهز لمشروعك الصغير</title>
+<meta name="description" content="شيت إكسل جاهز لمحلك: مبيعات، مشتريات، مخزون، مصروفات، ولوحة تحكم واحدة بتحسب كل حاجة لوحدها. دليل استخدام بالعربي. ٥٠٠ جنيه.">
+<meta property="og:title" content="شيت حسابات المحل — إكسل جاهز">
+<meta property="og:description" content="مبيعات، مشتريات، مخزون، مصروفات، ولوحة واحدة بتحسب كل حاجة لوحدها.">
+<meta property="og:image" content="shot1.png">
+<meta property="og:type" content="product">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231F3B4D'/><text y='68' x='50' text-anchor='middle' font-size='52' fill='%23ffffff'>ح</text></svg>">
+<style>
+  :root{
+    --navy:#1F3B4D; --teal:#2E7D6B; --light:#EAF3F0; --gold:#C9A227;
+    --ink:#14232B; --muted:#5A6B73; --bg:#FBFCFC; --line:#E3EAEC;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;
+    line-height:1.75; font-size:17px;
+  }
+  a{color:inherit}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  header{
+    position:sticky;top:0;z-index:20;background:rgba(251,252,252,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:18px}
+  .brand .mark{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:19px}
+  nav{display:flex;gap:18px;font-size:15px;color:var(--muted)}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--teal)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+    background:var(--teal);color:#fff;text-decoration:none;font-weight:700;
+    padding:13px 22px;border-radius:12px;border:0;cursor:pointer;font-size:16px;
+    box-shadow:0 6px 18px rgba(46,125,107,.22);
+  }
+  .btn:hover{background:#266a5b}
+  .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
+  .hero{padding:56px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .eyebrow{display:inline-block;background:var(--light);color:var(--teal);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:40px;line-height:1.3;margin:0 0 14px;color:var(--navy)}
+  .lead{font-size:19px;color:var(--muted);margin:0 0 22px}
+  .price-line{display:flex;align-items:baseline;gap:12px;margin:0 0 22px}
+  .price{font-size:34px;font-weight:800;color:var(--navy)}
+  .price small{font-size:16px;font-weight:600;color:var(--muted)}
+  .old{color:#9AA9AF;text-decoration:line-through;font-size:19px}
+  .hero-img{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px rgba(20,35,43,.12);background:#fff}
+  .hero-img img{display:block;width:100%;height:auto}
+  section{padding:44px 0}
+  h2{font-size:28px;color:var(--navy);margin:0 0 10px}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .card .ico{width:38px;height:38px;border-radius:10px;background:var(--light);color:var(--teal);display:grid;place-items:center;font-size:18px;margin-bottom:12px}
+  .check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+  .check li{position:relative;padding-right:30px;color:var(--ink)}
+  .check li::before{content:"✓";position:absolute;right:0;top:0;color:var(--teal);font-weight:800}
+  .shots{display:grid;gap:22px}
+  figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:12px 16px;font-size:15px;color:var(--muted);border-top:1px solid var(--line)}
+  .buy{background:var(--navy);color:#fff;border-radius:22px;padding:38px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+  .buy h2{color:#fff;margin:0 0 8px}
+  .buy p{color:#C9D6DB;margin:0 0 18px}
+  .buy .price{color:#fff}
+  .buy .old{color:#8FA3AC}
+  .buy .btn{background:var(--gold);color:#2A2100;box-shadow:none}
+  .buy .btn:hover{background:#d8b234}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .steps li{counter-increment:s;position:relative;padding-right:52px;background:#fff;border:1px solid var(--line);border-radius:14px;padding-top:16px;padding-bottom:16px;padding-left:16px}
+  .steps li::before{content:counter(s);position:absolute;right:16px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+  .note{background:var(--light);border-radius:14px;padding:16px 18px;color:#255a4d;font-size:15px;margin-top:22px}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;color:var(--navy)}
+  details p{margin:10px 0 0;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--muted);font-size:15px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .mobile-cta{display:none}
+  @media(max-width:860px){
+    h1{font-size:30px}
+    .hero-grid,.buy{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr 1fr}
+    .check{grid-template-columns:1fr}
+    nav{display:none}
+    .hero{padding:34px 0 20px}
+    section{padding:32px 0}
+    .buy{padding:24px}
+    .mobile-cta{
+      display:block;position:fixed;bottom:0;right:0;left:0;z-index:30;
+      background:#fff;border-top:1px solid var(--line);padding:10px 16px;
+    }
+    .mobile-cta .btn{width:100%}
+  }
+  @media(max-width:520px){ .cards{grid-template-columns:1fr} header .btn{display:none} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand"><span class="mark">ح</span> شيت حسابات المحل</div>
+    <nav>
+      <a href="#what">اللي هتاخده</a>
+      <a href="#shots">شكل الشيت</a>
+      <a href="#price">السعر</a>
+      <a href="#order">إزاي تطلب</a>
+    </nav>
+    <a class="btn" href="https://wa.me/201012019421?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B4%D9%8A%D8%AA%20%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%28%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%3A%20" target="_blank" rel="noopener">اطلب على واتساب</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">ملف إكسل واحد — جاهز للاستخدام من أول يوم</span>
+        <h1>شيت حسابات كامل لمحلك، بيعرف يكسب كام لوحده</h1>
+        <p class="lead">
+          بتكتب كل عملية بيع وشراء ومصروف في سطر، والشيت بيطلعلك المخزون، وتكلفة البضاعة،
+          والربح، وصافي الربح في لوحة واحدة — من غير معادلات تكتبها ولا كشكول تلف فيه.
+        </p>
+        <div class="price-line">
+          <span class="price">٥٠٠ <small>جنيه</small></span>
+          <span class="old">٧٠٠ جنيه</span>
+          <span style="color:var(--teal);font-weight:700;font-size:15px">سعر الإطلاق</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn" href="https://wa.me/201012019421?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B4%D9%8A%D8%AA%20%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%28%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%3A%20" target="_blank" rel="noopener">اطلبه على واتساب</a>
+          <a class="btn ghost" href="#shots">شوف شكل الشيت</a>
+        </div>
+      </div>
+      <div class="hero-img"><img src="shot1.png" alt="لوحة تحكم شيت حسابات المحل" loading="eager"></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>المشكلة اللي بيحلها</h2>
+      <p class="sub">معظم المحلات الصغيرة عارفة تبيع، بس مش عارفة تكسب كام.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="ico">؟</div>
+          <h3>مش عارف تكسب كام</h3>
+          <p>فلوس داخلة وفلوس خارجة، وفي الآخر مش واضح الربح الحقيقي بعد المصاريف.</p>
+        </div>
+        <div class="card">
+          <div class="ico">□</div>
+          <h3>مش عارف المخزون</h3>
+          <p>بتخلص منك أصناف من غير ما تلاحظ، وبتعرف بعد ما العميل يطلبها.</p>
+        </div>
+        <div class="card">
+          <div class="ico">×</div>
+          <h3>كشكول وورق</h3>
+          <p>الحسابات في أجندة، ومفيش إجمالي واضح، وأي مراجعة بتحتاج ساعات.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>اللي هتاخده</h2>
+      <p class="sub">ملف إكسل واحد فيه ٦ شيتات مرتبة، ودليل استخدام بالعربي جواه.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="ico">◧</div>
+          <h3>لوحة التحكم</h3>
+          <p>المبيعات، تكلفة المبيعات، الربح الإجمالي، المصروفات، صافي الربح، متوسط الفاتورة، وقيمة المخزون — وكلها بتتحدث لوحدها.</p>
+        </div>
+        <div class="card">
+          <div class="ico">▤</div>
+          <h3>الأصناف</h3>
+          <p>كل صنف بكوده وسعر شرائه وسعر بيعه ورصيده، والمخزون الحالي بيتحسب من الحركة.</p>
+        </div>
+        <div class="card">
+          <div class="ico">↗</div>
+          <h3>المبيعات</h3>
+          <p>تكتب التاريخ والكود والكمية والسعر بس — اسم الصنف وتكلفته والربح بييجوا لوحدهم.</p>
+        </div>
+        <div class="card">
+          <div class="ico">↙</div>
+          <h3>المشتريات</h3>
+          <p>كل بضاعة داخلة تتسجل في سطر، والإجمالي بيتحسب تلقائي.</p>
+        </div>
+        <div class="card">
+          <div class="ico">▦</div>
+          <h3>المصروفات</h3>
+          <p>إيجار، كهرباء، أجور، أكياس، نت — كلها بتتخصم من الربح في اللوحة.</p>
+        </div>
+        <div class="card">
+          <div class="ico">☰</div>
+          <h3>دليل الاستخدام</h3>
+          <p>٨ خطوات بالعربي تقولك تبدأ منين وتعمل إيه، وملاحظات عن النسخ الاحتياطي.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:28px">
+        <h3 style="color:var(--navy);margin-bottom:10px">وبيتحسب لوحده كمان</h3>
+        <ul class="check">
+          <li>تنبيه «ينقص - اطلب توريد» لما أي صنف يوصل لحد إعادة الطلب</li>
+          <li>قيمة المخزون الحالية بالجنيه</li>
+          <li>ربح كل عملية بيع على حدة</li>
+          <li>أعلى صنف مبيعًا عندك</li>
+          <li>رسم بياني للمبيعات الشهرية</li>
+          <li>قائمة منسدلة بأكواد الأصناف، والكود الغلط بيبان فورًا</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="shots">
+    <div class="wrap">
+      <h2>شكل الشيت</h2>
+      <p class="sub">دي صور من الملف نفسه ببيانات تجريبية لمحل بقالة.</p>
+      <div class="shots">
+        <figure><img src="shot1.png" alt="لوحة التحكم"><figcaption>لوحة التحكم: كل الأرقام في شاشة واحدة</figcaption></figure>
+        <figure><img src="shot3.png" alt="شيت المبيعات"><figcaption>المبيعات: الكود والكمية والسعر، والباقي بيتحسب</figcaption></figure>
+        <figure><img src="shot2.png" alt="شيت الأصناف"><figcaption>الأصناف: المخزون والحالة وقيمة كل صنف</figcaption></figure>
+        <figure><img src="shot6.png" alt="دليل الاستخدام"><figcaption>دليل الاستخدام بالعربي جوه الملف</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <div class="buy">
+        <div>
+          <h2>السعر</h2>
+          <p>سعر الإطلاق ٥٠٠ جنيه بدل ٧٠٠ — بتدفع مرة واحدة والملف ملكك للأبد، وتقدر تعدل فيه براحتك.</p>
+          <div class="price-line" style="margin-bottom:8px">
+            <span class="price">٥٠٠ <small>جنيه</small></span>
+            <span class="old">٧٠٠ جنيه</span>
+          </div>
+          <p style="margin:0;font-size:15px">الدفع: إنستاباي أو فودافون كاش — التفاصيل في المحادثة.</p>
+        </div>
+        <div style="text-align:center">
+          <a class="btn" href="https://wa.me/201012019421?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B4%D9%8A%D8%AA%20%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%28%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%3A%20" target="_blank" rel="noopener">اطلبه دلوقتي</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <h2>إزاي تطلب</h2>
+      <p class="sub">٣ خطوات، ومفيش تسجيل ولا حساب.</p>
+      <ol class="steps">
+        <li><strong>ابعت رسالة على واتساب</strong> — اكتب اسم المحل ونوعه، وأي حاجة عايزها زيادة.</li>
+        <li><strong>ادفع بـ إنستاباي أو فودافون كاش</strong> — البيانات بتوصلك في المحادثة، مش على الصفحة.</li>
+        <li><strong>الملف يوصلك</strong> — على واتساب أو على إيميلك، مع دليل الاستخدام جواه.</li>
+      </ol>
+      <div class="note">
+        الملف بيشتغل على Excel 2016 وما بعده، وGoogle Sheets، وLibreOffice. المعادلات كلها مفتوحة،
+        فتقدر تعدل الأسماء والأسعار براحتك.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>أسئلة بتتكرر</h2>
+      <details><summary>أنا مش فاهم في الإكسل خالص — هعرف أستخدمه؟</summary><p>آه. بتكتب التاريخ والكود والكمية والسعر في سطر، والباقي بيتحسب لوحده. وفي دليل ٨ خطوات بالعربي جوه الملف.</p></details>
+      <details><summary>ينفع على الموبايل؟</summary><p>الملف إكسل، فالأسهل تفتحه على كمبيوتر أو لابتوب. على الموبايل بيفتح بتطبيق Excel أو Google Sheets، بس الكتابة الكتير أسهل على شاشة كبيرة.</p></details>
+      <details><summary>عندي أكتر من ٦٠ صنف.</summary><p>اسحب آخر سطر فيه معادلات لتحت، وهيتكمل تلقائي مع كل الأعمدة.</p></details>
+      <details><summary>الملف ده لمحل إيه؟</summary><p>أي مشروع صغير بيبيع أصناف: بقالة، محل ملابس، مستلزمات، قطع غيار، كافيه صغير. البيانات اللي جواه مثال، بتغيّرها ببياناتك.</p></details>
+      <details><summary>بتاخد عمولة على البيع؟</summary><p>لا. بتدفع مرة واحدة بس.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>شيت حسابات المحل — ملف إكسل جاهز للمشاريع الصغيرة</div>
+    <div><a href="https://wa.me/201012019421?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B4%D9%8A%D8%AA%20%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%28%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%3A%20" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none;font-weight:700">واتساب</a></div>
+  </div>
+</footer>
+
+<div class="mobile-cta"><a class="btn" href="https://wa.me/201012019421?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B4%D9%8A%D8%AA%20%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%20%28%D9%A5%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%29.%20%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%3A%20" target="_blank" rel="noopener">اطلب على واتساب — ٥٠٠ جنيه</a></div>
+
+</body>
+</html>
